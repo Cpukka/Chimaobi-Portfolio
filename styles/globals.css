@@ -1,0 +1,110 @@
+
+@import "tailwindcss";
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  /* Explicit light-mode defaults so toggle shows light even without Tailwind utilities */
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.animation-delay-1000 {
+  animation-delay: 1s;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+  background: #374151;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #6b7280;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Minimal fallback dark-mode rules so toggle visibly affects UI even if Tailwind dark variants are not available */
+.dark body {
+  background-color: #0f172a;
+  color: #e5e7eb;
+}
+.dark header {
+  background-color: rgba(17,24,39,0.95);
+}
+.dark .bg-white { background-color: #0b1220 !important; }
+.dark .text-gray-900 { color: #f3f4f6 !important; }
+.dark .bg-gray-50 { background-color: #0b1220 !important; }
+
+/* Broad light-mode fallbacks to ensure page returns to light appearance */
+.light body { background-color: #ffffff !important; color: #0f172a !important; }
+.light header, .light nav, .light main, .light section { background-color: #ffffff !important; color: #0f172a !important; }
+.light .bg-white { background-color: #ffffff !important; }
+.light .bg-gray-50 { background-color: #f9fafb !important; }
+.light .text-gray-900 { color: #0f172a !important; }
+
+/* Make important overrides for common container elements */
+.light .container-custom, .light .card, .light .rounded-xl, .light .rounded-2xl { background-color: #ffffff !important; color: #0f172a !important; }
+
+/* Improve contrast for common gray text utilities in light mode */
+.light .text-gray-700 { color: #1f2937 !important; }
+.light .text-gray-600 { color: #374151 !important; }
+.light .text-gray-500 { color: #475569 !important; }
+.light .text-gray-400 { color: #6b7280 !important; }
+.light .text-gray-300 { color: #9ca3af !important; }
+
+/* Explicit Hero fallbacks to ensure Hero background follows theme */
+#home { background-image: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%) !important; }
+.light #home { background-image: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%) !important; }
+.dark #home { background-image: linear-gradient(135deg, #111827 0%, #1f2937 100%) !important; }
+
+/* Inner circular gradient in Hero */
+#home .bg-gradient-to-r, #home .bg-gradient-to-br {
+  background-image: linear-gradient(90deg, #3b82f6 0%, #1e40af 100%) !important; /* from-blue-500 to-blue-700 */
+}
+.dark #home .bg-gradient-to-r, .dark #home .bg-gradient-to-br {
+  background-image: linear-gradient(90deg, #2563eb 0%, #1e3a8a 100%) !important; /* dark:from-blue-600 to-blue-800 */
+}
+
+/* Light-mode fallbacks for common utility classes (in case Tailwind isn't active) */
+.bg-white { background-color: #ffffff !important; }
+.text-gray-900 { color: #0f172a !important; }
+.bg-gray-50 { background-color: #f9fafb !important; }
